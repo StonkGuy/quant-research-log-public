@@ -1,5 +1,12 @@
 # Live E8 Gap Book — Gauntlet Audit
 
+> **Note added 2026-12-22:** this book was later closed. The notes of 6 August 2026 record that
+> the overnight gap signal had decayed to zero, and they list
+> gap-fade among the closed families (`SESSION_DIRECTION_PREREG_2026-08-06.md`,
+> `SESSION_DIRECTION_FINDINGS_2026-08-06.md`).
+> The first warning is in `NEW_LEG_FINDINGS_2026-08-04.md`, section 5. The audit below is
+> unchanged.
+
 **Date:** 2026-07-29
 **Script:** `research/live_book_gauntlet_audit.py`
 **Harness:** `research/gauntlet.py`

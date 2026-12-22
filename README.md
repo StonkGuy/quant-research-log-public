@@ -2,15 +2,29 @@
 
 A public record of systematic trading research: pre-registrations, findings, and the
 decisions that followed from them. Most of what is here is **negative results** — hypotheses
-that were specified in advance, tested once, and rejected.
+that were specified in advance, tested, and rejected.
 
 That is the point. A research log that only contains winners is a log with survivorship
 bias baked into it. This one keeps the losers, with the numbers that killed them.
 
+## Start here
+
+Four studies that show how the process works:
+
+1. [A new index leg, killed on held-out data](research/NEW_LEG_FINDINGS_2026-08-04.md) (section 4).
+   A Dow leg passed every other check and failed only the deflated Sharpe ratio, because it had
+   been picked from six candidates. On seven earlier, unused years it lost money, so it was closed.
+2. [Crowding measured from the trade tape](research/DIRECT_CROWDING_FINDINGS_2026-08-06.md).
+   The combined signal looked better on the full window and did worse than the existing one on
+   the unseen part.
+3. [Crypto mean reversion under maker fees](research/CRYPTO_XSEC_RETEST_2026-07-29.md). The gross
+   edge is real, but it needs costs below 2.06 bp a round trip and the best available was 2.8 bp.
+4. [An audit of my own live book](research/LIVE_BOOK_AUDIT_2026-07-29.md). It passed 8 of 9
+   checks and failed the deflated Sharpe ratio. The book was later closed when its signal faded.
+
 ## How the process works
 
-Every idea moves through the same three steps, and the artifacts for each step are in this
-repository:
+The studies from late July 2026 onward mostly follow three steps:
 
 1. **Pre-registration** (`*_PREREG_*.md`) — the hypothesis, the exact data window, the cost
    model, and the decision rule are all frozen *before* any return is computed. The rule
@@ -22,9 +36,9 @@ repository:
 3. **Decision** (`docs/adr/`, `docs/decisions/`) — the resulting call, and what was ruled out
    by it.
 
-Reviews that depend on elapsed time carry an explicit `earliest_review_utc`, and the script
-that evaluates them refuses to produce a formal verdict before that date — it labels an early
-run `NOT_DUE_UNTIL_<date>__preview:`. Wanting an answer early is not a reason to have one.
+Audits, status notes and some re-tests have no pre-registration of their own. The studies were
+uploaded here in a single commit, so this repository's git history cannot show that a
+pre-registration was written before its result. The dates are the ones written in the files.
 
 ## The overfitting harness
 
@@ -37,7 +51,15 @@ leave-one-instrument-out (`leave_one_out`), signal-overlap auditing (`overlap_au
 tradability limits (`tradability`), and the same rule re-scored at 0-5x cost
 (`cost_sensitivity`).
 
-`research/test_gauntlet.py` is its self-check.
+`research/test_gauntlet.py` is its self-check. It plants known bugs in synthetic data and
+confirms that the checks catch them. It needs no market data and takes a few seconds:
+
+```
+python -m pip install -r requirements.txt
+python research/test_gauntlet.py
+```
+
+It is a plain script, not a pytest suite. A good run ends with `SELF-TEST PASSED`.
 
 ## What the log covers
 
@@ -66,8 +88,13 @@ Reading the findings in bulk, the same failure modes keep reappearing:
 
 ## Scope of this repository
 
-This is the **research record only**. Live trading configuration, position sizing, venue
-credentials, deployment and infrastructure, and the parameters of any deployed strategy are
-deliberately not published here and are not recoverable from these documents. Backtested and
-paper figures are exactly that; nothing here is a return claim, a recommendation, or
-investment advice.
+This is the research record, plus the test harness. The market data, the individual study
+scripts, the raw result files, the trading code and all credentials are not included, so many
+file names mentioned in the notes are not here. Older working notes are in `docs/archive/`.
+
+Two strategies described here ran live: the index, gold and oil gap book on a prop firm account,
+and a small crypto perpetuals account. The gap book has been closed and the crypto account
+paused. The notes include their rules, thresholds and parts of the sizing.
+
+Backtested and paper figures are exactly that. Nothing here is a return claim, a recommendation,
+or investment advice.

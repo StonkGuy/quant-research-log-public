@@ -1,5 +1,12 @@
 # Alpha Roadmap — 2026-07-02
 
+> **Note added 2026-12-22:** this is a snapshot of 2 July 2026, left as written. Both live books
+> it describes have since stopped. The notes of 6 August 2026 record that the overnight gap
+> signal had decayed to zero, and they list
+> gap-fade among the closed families (`SESSION_DIRECTION_PREREG_2026-08-06.md`,
+> `SESSION_DIRECTION_FINDINGS_2026-08-06.md`).
+> The crypto account was paused by 8 August (`VENUE_EXPANSION_INTAKE_2026-08-08.md`).
+
 Brainstorming + planning only. Nothing here is executed. Synthesized from the **full cycle
 history (c1–c435 + vn_lanes + the e8_gapfade / e8_multistrat / canary arcs, ~478 numbered
 efforts)** and the live state as of 2026-07-02. Appendix A is the complete dead-end ledger —

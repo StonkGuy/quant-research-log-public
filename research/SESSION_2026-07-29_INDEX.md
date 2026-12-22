@@ -44,6 +44,9 @@ Pre-registrations: `CLOSE_PREREG_2026-07-29.md`, `REVERSION_REGIME_PREREG_2026-0
 
 ## 3. Live-capital findings
 
+> **Note added 2026-12-22:** the gap book in this table was later closed. See the note at the top
+> of `LIVE_BOOK_AUDIT_2026-07-29.md`.
+
 | finding | doc |
 |---|---|
 | Gap book **passes 8/9** gauntlet checks; all regimes positive; 2% stop independently confirmed **non**-load-bearing (no-stop 1.517 > with-stop 1.343) | `LIVE_BOOK_AUDIT_2026-07-29.md` |
@@ -51,7 +54,7 @@ Pre-registrations: `CLOSE_PREREG_2026-07-29.md`, `REVERSION_REGIME_PREREG_2026-0
 | **Vol sizing:** lifecycle EV rises monotonically to a peak at **0.70%** daily vol; 0.65-0.70% is a well-supported zone. Convex cushion sizing independently validated (14x bust reduction). | `E8_VOL_KNEE_2026-07-29.md` (not included in this public copy) |
 | **⛔ RETRACTED within that note:** my P(bust) at vol >=0.75% was a single-observation artifact (one -3.48 sigma day crossing the fixed 2.5% DLL at exactly 0.719% vol). Do not quote "0%->15.7%" or "60.6%". | same, §3b |
 | **⚠️ Still actionable:** zero of 1,164 historical days touch the DLL at <=0.70% vol; at 0.75-0.80% two do. Closing the realised-vs-design vol gap silently crosses that point — looks like a bug fix, changes the risk profile. | same, §3 |
-| **Nothing contradicts the deployed 0.80%** — Aalto sweep-3 already modelled the funded-bust tradeoff and found eval EV *flat* 0.65-0.95%. Both analyses put 0.65-0.70% in the good zone. | same, §3b |
+| **Nothing contradicts the deployed 0.80%** — an earlier sweep (sweep-3) already modelled the funded-bust tradeoff and found eval EV *flat* 0.65-0.95%. Both analyses put 0.65-0.70% in the good zone. | same, §3b |
 | Sim-fidelity trap found: **E8's DLL is a fixed 2.5% of INITIAL balance** — a sim that scales size with grown equity makes a *winning* account walk into the limit | same, §3b |
 | Convex cushion sizing independently validated (cuts bust 14x at 0.52% vol) | same |
 | P(pass) is **robust** to the Sharpe haircut (78.5% → 65.6% → 55.4%) — the replication case does not hinge on the optimistic number | same |

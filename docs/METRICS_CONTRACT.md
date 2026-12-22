@@ -4,7 +4,7 @@ Version: `2026-03-10.1`
 
 This is the single allowed prop-lane metrics contract. New control, redesign,
 and wrapper memos must compute these fields through the shared implementation in
-`common/metrics_contract.py`.
+`common/metrics_contract.py` (not included in this public copy).
 
 ## Required fields
 
